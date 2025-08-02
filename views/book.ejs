@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><%- include('partials/head') %></head>
+<body>
+  <h2>✈️ Book Flight: <%= flight.flightNo %> | <%= flight.airline %></h2>
+
+  <form action="/booking/user-home/<%= user._id %>/book/<%= f._id %>" method="POST">
+  <input type="text" name="name" placeholder="Your Name" required>
+  <input type="text" name="passportNo" placeholder="Passport Number" required>
+  <button type="submit">Book Now</button>
+</form>
+  <a href="/user-home">← Back to flights</a>
+</body>
+</html>

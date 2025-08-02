@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%- include('partials/head') %>
+    <!-- Include Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <style>
+      /* Custom styles for Google button (if needed) */
+      .btn-google {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #fff;
+        border: 1px solid #dadce0;
+        border-radius: 4px;
+        padding: 0.375rem 0.75rem;
+        font-weight: 500;
+        font-size: 1rem;
+        width: 100%;
+        max-width: 350px;
+        margin: 10px auto;
+        text-decoration: none;
+        color: #000;
+      }
+      .btn-google:hover {
+        box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        text-decoration: none;
+        color: #000;
+      }
+      .google-logo {
+        height: 20px;
+        width: 20px;
+        margin-right: 10px;
+      }
+
+      /* Center the form container */
+      .card {
+        max-width: 400px;
+        width: 100%;
+        padding: 2rem;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border-radius: 8px;
+      }
+
+      /* Style the heading */
+      h2 {
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        font-size: 1.75rem;
+      }
+
+      /* Style labels */
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+      }
+
+      /* Style input fields */
+      input[type="email"],
+      input[type="password"] {
+        width: 100%;
+        padding: 0.75rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        font-size: 1rem;
+        box-sizing: border-box;
+        transition: border-color 0.2s;
+      }
+
+      /* Change border color on focus */
+      input[type="email"]:focus,
+      input[type="password"]:focus {
+        border-color: #007bff;
+        outline: none;
+      }
+
+      /* Style the submit button */
+      button[type="submit"] {
+        width: 100%;
+        padding: 0.75rem;
+        background-color: #040609;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-size: 1.125rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      /* Hover effect for button */
+      button[type="submit"]:hover {
+        background-color: #060607;
+      }
+
+      /* Style the link below form */
+      p {
+        margin-top: 1.5rem;
+        text-align: center;
+      }
+
+      a {
+        color: #007bff;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+      <div class="card p-4" style="max-width: 400px; width: 100%;">
+        <h2 class="mb-4 text-center">Register</h2>
+        <form action="/auth/register" method="POST" novalidate>
+          <label for="username">Email (must be Gmail):</label>
+          <input 
+            type="email" 
+            id="username" 
+            name="username" 
+            required 
+            pattern="[a-zA-Z0-9._%+-]+@gmail\.com" 
+            placeholder="youremail@gmail.com"
+          >
+
+          <label for="password">Password (8 characters, at least 1 special):</label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password" 
+            required 
+            minlength="8" 
+            maxlength="8"
+          >
+
+          <button type="submit">Register</button>
+        </form>
+
+        <script>
+          // Optional: add custom client-side validation
+          document.querySelector('form').addEventListener('submit', function(e) {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const emailPattern = /[a-zA-Z0-9._%+-]+@gmail\.com/;
+            const specialCharPattern = /[!@#$%^&*(),.?":{}|<>]/;
+
+            if (!emailPattern.test(username)) {
+              alert('Please enter a valid Gmail address.');
+              e.preventDefault();
+            }
+
+            if (password.length !== 8 || !specialCharPattern.test(password)) {
+              alert('Password must be 8 characters long and contain at least one special character.');
+              e.preventDefault();
+            }
+          });
+        </script>
+
+        <p class="mt-3 text-center">
+          Already have an account? <a href="/auth/login">Login</a>
+        </p>
+      </div>
+    </div>
+    <%- include('partials/footer') %>
+    <!-- Bootstrap JS if needed -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

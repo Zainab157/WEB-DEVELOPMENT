@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <%- include('partials/head') %>
+
+  </style>
+</head>
+<body class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 style="color: black;">Welcome <%= user.username %>!</h2>
+   <a href="/auth/logout" class="btn btn-outline-danger" style="border-color: black; color: black; font-family: Arial, sans-serif;">Logout</a>
+  </div>
+    <!-- Quick Access Buttons -->
+    <div class="mb-4">
+      <div class="d-flex gap-3 flex-wrap">
+        <a href="/stats" class="btn btn-outline-primary" style="border-color: black; color: black;">📊 View Stats</a>
+<a href="/passengers" class="btn btn-outline-info" style="border-color: black; color: black;">👥 Manage Passengers</a>
+<a href="/flights" class="btn btn-outline-success" style="border-color: black; color: black;">✈️ Manage Flights</a>
+<a href="/ai" class="btn btn-outline-warning" style="border-color: black; color: black;">🤖 Predict Delay (AI)</a>
+      </div>
+    </div>
+
+    <!-- Top 5 Passengers -->
+    <div class="card mb-4">
+      <div class="card-header bg-black text-white">
+        🧍‍♀️ Top 5 Passengers
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-hover table-bordered mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Name</th>
+              <th>Passport</th>
+              <th>Flight</th>
+              <th>Check-In</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (passengers && passengers.length > 0) { %>
+              <% passengers.forEach(p => { %>
+                <tr>
+                  <td><%= p.name %></td>
+                  <td><%= p.passportNo %></td>
+                  <td><%= p.flightId ? p.flightId.flightNo : 'N/A' %></td>
+                  <td>
+                    <span class="badge <%= p.checkInStatus ? 'bg-success' : 'bg-secondary' %>">
+                      <%= p.checkInStatus ? 'Checked In' : 'Not Checked In' %>
+                    </span>
+                  </td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr><td colspan="4" class="text-center">No passengers available.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Top 5 Flights -->
+    <div class="card">
+      <div class="card-header bg-black text-white">
+        ✈️ Top 5 Flights
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-striped table-bordered mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Flight No</th>
+              <th>Airline</th>
+              <th>Route</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (flights && flights.length > 0) { %>
+              <% flights.forEach(f => { %>
+                <tr>
+                  <td><%= f.flightNo %></td>
+                  <td><%= f.airline %></td>
+                  <td><%= f.origin %> → <%= f.destination %></td>
+                  <td>
+                    <span class="badge <%= f.delayStatus === 'Delayed' ? 'bg-danger' : 'bg-success' %>">
+                      <%= f.delayStatus %>
+                    </span>
+                  </td>
+                </tr>
+              <% }) %>
+            <% } else { %>
+              <tr><td colspan="4" class="text-center">No flights available.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

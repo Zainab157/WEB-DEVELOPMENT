@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <%- include('partials/head') %>
+  <!-- Bootstrap CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Optional custom styles */
+    table {
+      width: 100%;
+      margin-top: 20px;
+    }
+    th, td {
+      text-align: center;
+    }
+  </style>
+</head>
+<body class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="text-dark"> Welcome, <%= user.username %>!</h2>
+    <a href="/auth/logout" class="btn btn-outline-danger">Logout</a>
+  </div>
+
+  <!-- Available Flights -->
+  <h3 class="mb-3">🛫 Available Flights</h3>
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Flight No</th>
+          <th>Airline</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% flights.forEach(f => { %>
+        <tr>
+          <td><%= f.flightNo %></td>
+          <td><%= f.airline %></td>
+          <td><%= f.origin %></td>
+          <td><%= f.destination %></td>
+          <td><%= new Date(f.date).toLocaleDateString() %></td>
+          <td><%= f.scheduledTime %></td>
+          <td><%= f.delayStatus %></td>
+          <td>
+            <form action="/user-home/<%= user._id %>/book/<%= f._id %>" method="POST" class="d-flex gap-2 flex-column flex-md-row align-items-center justify-content-center">
+  <!-- Name input -->
+  <input type="text" name="name" class="form-control form-control-sm" placeholder="Name" required style="min-width: 150px;">
+  
+  <!-- Passport number input -->
+  <input type="text" name="passportNo" class="form-control form-control-sm" placeholder="Passport #" required style="min-width: 150px;">
+  
+  <button type="submit" class="btn btn-primary btn-sm">Book</button>
+</form>
+          </td> 
+        </tr>
+        <% }) %>
+      </tbody> 
+    </table>
+  </div>
+
+  <!-- My Bookings -->
+  <h3 class="mt-5 mb-3">✈️ Your Bookings</h3>
+<% if (myBookings && myBookings.length >= 0) { %>
+<div class="table-responsive">
+  <table class="table table-bordered table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Flight No</th>
+        <th>Airline</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>Status</th>
+        <th>Cancel</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% myBookings.forEach(b => { %>
+      <tr>
+        <td><%= b.flight.flightNo %></td>
+        <td><%= b.flight.airline %></td>
+        <td><%= b.flight.origin %></td>
+        <td><%= b.flight.destination %></td>
+        <td><%= new Date(b.flight.date).toLocaleDateString() %></td>
+        <td><%= b.flight.scheduledTime %></td>
+        <td><%= b.flight.delayStatus %></td>
+        <td>
+          <form action="/user-home/<%= user._id %>/cancel/<%= b._id %>" method="POST" class="d-flex justify-content-center">
+            <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } else { %>
+  <p>No bookings yet.</p>
+<% } %>
+
+<%- include('partials/footer') %>
+<!-- Bootstrap JS CDN (Optional, for components like modals, dropdowns, etc.) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

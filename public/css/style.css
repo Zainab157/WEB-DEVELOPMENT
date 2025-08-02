@@ -1,0 +1,73 @@
+/* White Theme with Black Accents */
+body {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 20px;
+}
+
+/* Headings and Text */
+h1, h2, h3, h4, h5 {
+  color: #000;
+}
+
+/* Links */
+a {
+  color: #000;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Buttons */
+.btn {
+  background-color: #000;
+  color: #fff;
+  border: none;
+}
+.btn:hover {
+  background-color: #333;
+}
+
+/* Table Styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  color: #000;
+}
+th {
+  background-color: #f0f0f0;
+}
+
+/* Sidebar (if added) */z
+.sidebar {
+  background-color: #f8f9fa;
+  color: #000;
+  padding: 20px;
+  height: 100vh;
+  position: fixed;
+  width: 200px;
+  top: 0;
+  left: 0;
+}
+
+/* Chart Area */
+canvas {
+  background-color: #fff;
+}
+
+/* Badge Colors (Bootstrap override) */
+.badge.bg-success {
+  background-color: #000 !important;
+  color: #fff;
+}
+.badge.bg-danger {
+  background-color: #999 !important;
+  color: #fff;
+}
